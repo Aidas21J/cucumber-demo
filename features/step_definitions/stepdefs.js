@@ -18,9 +18,11 @@ Given("chooses the {string} menu item", async (linkName) => {
   await page.getByRole('heading', { name: linkName }).waitFor({ timeout: 10 * 1000 });
 });
 
+
 // ---------------------------------------------------------------------------------------------------------------------
 // Web Tables ----------------------------------------------------------------------------------------------------------
 // ---------------------------------------------------------------------------------------------------------------------
+
 
 When("adds enough elements to create second page in the pagination", { timeout: 60 * 1000 }, async () => {
   const addRecord = async () => {
@@ -54,9 +56,49 @@ Then("the user is in page {int} of {int}", { timeout: 10000 }, async (currentPag
   await expect(page.getByText(`Page ${currentPageNumber} of ${pageCount}`)).toBeVisible();
 });
 
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Dynamic properties --------------------------------------------------------------------------------------------------
+// ---------------------------------------------------------------------------------------------------------------------
+
+Then('{string} button is {word}', async function (buttonName, state) {
+  const button = page.getByRole('button', { name: buttonName });
+  
+  switch(state) {
+    case 'enabled':
+      await expect(button).toBeEnabled();
+      break;
+    case 'disabled':
+      await expect(button).toBeDisabled();
+      break;
+    case 'visible':
+      await expect(button).toBeVisible();
+      break;
+    case 'invisible':
+      await expect(button).not.toBeVisible();
+      break;
+    default:
+      expect.fail(`Unxpected button state: ${state}`);
+  }
+});
+
+Then("{string} button text RGB is \\({int}, {int}, {int}\\)", async (buttonName, r, g, b) => {
+  const button = page.getByRole('button', { name: buttonName });
+  await expect(button).toHaveCSS('color', `rgb(${r}, ${g}, ${b})`);
+});
+
+When('user waits for {int} second\\(s\\)', { timeout: 24 * 60 * 60 * 1000 }, async function (seconds) {
+  // Small extra time to wait to make tests less flaky
+  const epsilon = 1000;
+
+  await page.waitForTimeout(seconds * 1000 + epsilon);
+});
+
+
 // ---------------------------------------------------------------------------------------------------------------------
 // Hooks ---------------------------------------------------------------------------------------------------------------
 // ---------------------------------------------------------------------------------------------------------------------
+
 
 Before(async () => {
   browser = await chromium.launch({ headless: false });
