@@ -11,6 +11,7 @@ and technical implementation using **Gherkin** syntax.
 ### Prerequisites
 * **Node.js** (LTS version recommended)
 * **npm** (installed automatically with Node)
+* **Playwright**
 
 ### Installation
 1. Clone the repository to your local machine.

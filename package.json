@@ -11,6 +11,10 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "@cucumber/cucumber": "^12.8.3"
+    "@cucumber/cucumber": "^12.8.3",
+    "playwright": "^1.60.0"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.60.0"
   }
 }
