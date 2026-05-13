@@ -46,8 +46,3 @@ Feature: DemoQA elements
         Examples:
             | enableSeconds | startColor      | endColor      |
             | 5             | (255, 255, 255) | (220, 53, 69) |
-
-
-
-
-

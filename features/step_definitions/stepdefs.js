@@ -61,6 +61,7 @@ Then("the user is in page {int} of {int}", { timeout: 10000 }, async (currentPag
 // Dynamic properties --------------------------------------------------------------------------------------------------
 // ---------------------------------------------------------------------------------------------------------------------
 
+
 Then('{string} button is {word}', async function (buttonName, state) {
   const button = page.getByRole('button', { name: buttonName });
   
@@ -92,6 +93,26 @@ When('user waits for {int} second\\(s\\)', { timeout: 24 * 60 * 60 * 1000 }, asy
   const epsilon = 1000;
 
   await page.waitForTimeout(seconds * 1000 + epsilon);
+});
+
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Progress Bar --------------------------------------------------------------------------------------------------------
+// ---------------------------------------------------------------------------------------------------------------------
+
+
+When("progress bar starts", async () => {
+  await page.getByRole('heading', { name: 'Progress Bar' }).waitFor({ timeout: 10 * 1000 });
+});
+
+Then("progress bar is at {int}%", async (percentage) => {
+  const actualValue = await page.getByRole('progressbar').getAttribute('aria-valuenow');
+  expect(parseInt(actualValue)).toBe(percentage);
+});
+
+When("progress bar finishes", { timeout: 60 * 1000 }, async () => {
+  await page.getByRole('button', { name: 'Start' }).click();
+  await page.getByRole('button', { name: 'Reset' }).waitFor({ timeout: 60 * 1000 });
 });
 
 
